@@ -30,7 +30,7 @@ Einrichtung des Webservers
 ## 1.4 DB aufsetzen
 beim erstellten mysql-nutzer anmelden, die neue Datenbank erstellen und setup.sql und initial.sql ausführen:
 
-_mysql -u <username> -p_
+_mysql -u hierDerBenutzername -p_
 
 _create database name der Datenbenk;_
 
