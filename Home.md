@@ -184,10 +184,87 @@ m h dom mon dow command
 0 * * * * /opt/webbaki-admin/autodeploy.sh
 
 
+# Slowloris
+
+## Angriff indentifizieren
+
+`netstat -nalt | grep :80 | grep ESTA -c`
+
+zählt aktive Verbindungen
+
+`netstat -nalt | grep :80 | grep ESTA` gibt die VErbindungen aus
 
 
+##  NGINX worker connections limit
+
+liegt bei 
+    /etc/nginx/nginx.conf
+
+anpassen von
+
+    events {
+        worker_connections 768;
+    }
+
+zu
+
+    events {
+        worker_connections 100000;
+    }
+
+## system open file limit
+    
+überprüfen mit 
+
+`cat /proc/sys/fs/file-max`
+
+    max@webbaki-entwicklung:/etc/nginx$ cat /proc/sys/fs/file-max
+    9223372036854775807
+
+ist groß genug...
+
+Wenn nicht, dann in 
+    
+    /etc/sysctl.conf
+
+auf 
+
+    fs.file-max = 500000
+
+setzen
+
+## user’s open file limit
+
+in www-data console gehen; hat keine shell, deshalb das -s
+
+`sudo su - www-data -s /bin/bash`
+
+Limit: 
+
+`ulimit -n`
+
+Hard Limit: 
+
+`ulimit -Hn`
+
+Soft Limit: 
+
+`ulimit -Sn`
+
+Normalerweise ist das Soft Limit bei 1024 und das Hard Limit bei 4096.
+
+Wenn ja, dann unter 
+
+    /etc/security/limits.conf
+
+anheben auf:
+
+    *                soft    nofile          102400
+    *                hard    nofile          409600
+    www-data         soft    nofile          102400
+    www-data         hard    nofile          409600
 
 
-
+    
 
 
