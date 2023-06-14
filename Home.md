@@ -78,29 +78,30 @@ _java -jar NameDerJar.jar_
 # 4. Autodeploy
 
 in webbaki-admin: 
-sudo nano autodeploy.sh
 
-systemctl stop webbaki
+`sudo nano autodeploy.sh`
 
-apt-get update
+    systemctl stop webbaki
 
-apt get upgrade -y
+    apt-get update
 
-cd /opt/webbaki-admin
+    apt get upgrade -y
 
-rm -rf WebBaKi
+    cd /opt/webbaki-admin
 
-git clone https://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@github.com/THB-webbaki/WebBaKI
+    rm -rf WebBaKi
 
-cp application.properties /opt/webbaki-admin/WebBaKI/WeBBAKI/src/main/resources
+    git clone https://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@github.com/THB-webbaki/WebBaKI
 
-cd /opt/webbaki-admin/WebBaKI/WeBBAKI
+    cp application.properties /opt/webbaki-admin/WebBaKI/WeBBAKI/src/main/resources
 
-rm -rf target/WeBBAKI-0.0.1-SNAPSHOT.jar
+    cd /opt/webbaki-admin/WebBaKI/WeBBAKI
 
-mvn clean package
+    rm -rf target/WeBBAKI-0.0.1-SNAPSHOT.jar
 
-systemctl start webbaki
+    mvn clean package
+
+    systemctl start webbaki
 
 
 ## nginx und autodeploy.sh automatisieren
@@ -111,21 +112,21 @@ nginx anpassen unter /etc/nginx/conf.d/
 
 webbaki.conf anlegen:
 
-server{
-    # ssl config
-    listen 443 ssl;
-    include snippets/snakeoil.conf;
+    server{
+        # ssl config
+        listen 443 ssl;
+        include snippets/snakeoil.conf;
 
-    server_name webbakiPNT.th-brandenburg.de;
-    #root /home/webbaki/WeBBAKI_2.0/WeBBAKI;
+        server_name webbakiPNT.th-brandenburg.de;
+        #root /home/webbaki/WeBBAKI_2.0/WeBBAKI;
 
-    location / {
-         proxy_pass <http://localhost:8080/>;
-         #proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-         #proxy_set_header X-Forwarded-Proto $scheme;
-         #proxy_set_header X-Forwarded-Port $server_port;
+        location / {
+             proxy_pass <http://localhost:8080/>;
+             #proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+             #proxy_set_header X-Forwarded-Proto $scheme;
+             #proxy_set_header X-Forwarded-Port $server_port;
+        }
     }
-}
 
 nach Fehlern prüfen 
 
@@ -139,33 +140,33 @@ und nginx neu starten
 
 `sudo nano /etc/systemd/system/webbaki.service`
 
-[Unit]
+    [Unit]
 
-Description=Spring Boot WeBBAKI
+    Description=Spring Boot WeBBAKI
 
-After=syslog.target
+    After=syslog.target
 
-After=network.target
+    After=network.target
 
-[Service]
+    [Service]
 
-User=root
+    User=root
 
-Type=simple
+    Type=simple
 
-ExecStart=/usr/bin/java -jar /opt/webbaki-admin/WebBaKI/WeBBAKI/target/WeBBAKI-0.0.1-SNAPSHOT.jar
+    ExecStart=/usr/bin/java -jar /opt/webbaki-admin/WebBaKI/WeBBAKI/target/WeBBAKI-0.0.1-SNAPSHOT.jar
 
-Restart=always
+    Restart=always
 
-StandardOutput=journal
+    StandardOutput=journal
 
-StandardError=journal
+    StandardError=journal
 
-SyslogIdentifier=webbaki
+    SyslogIdentifier=webbaki
 
-[Install]
+    [Install]
 
-WantedBy=multi-user.target
+    WantedBy=multi-user.target
 
 dann: 
 
