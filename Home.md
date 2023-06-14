@@ -264,6 +264,58 @@ anheben auf:
     www-data         soft    nofile          102400
     www-data         hard    nofile          409600
 
+## NGINX’s worker number of open files limit
+
+nginx limitiert die Anzahl der open files auch ... also anpassen
+
+`ps aux | grep nginx`
+
+dann kommt etwas ähnliches wie das raus:
+
+    root      1095  0.0  0.0  85880  1336 ?        Ss   18:30   0:00 nginx: master process /usr/sbin/nginx
+    www-data  1096  0.0  0.0  86224  1764 ?        S    18:30   0:00 nginx: worker process
+    www-data  1097  0.0  0.0  86224  1764 ?        S    18:30   0:00 nginx: worker process
+    www-data  1098  0.0  0.0  86224  1764 ?        S    18:30   0:00 nginx: worker process
+    www-data  1099  0.0  0.0  86224  1764 ?        S    18:30   0:00 nginx: worker process
+
+Eine www-data id nehmen (z.B. 1095) und benutzen:
+
+`cat /proc/1096/limits`
+
+    Max open files            1024                 4096                 files
+
+Max open files ist noch bei 1024
+
+`/etc/nginx/nginx.conf`
+
+    worker_rlimit_nofile 102400;
+
+einfügen
+
+Sollte ungefähr so aussehen:
+
+    user www-data;
+    worker_processes auto;
+    pid /run/nginx.pid;
+    include /etc/nginx/modules-enabled/*.conf;
+
+    worker_rlimit_nofile 102400; 
+
+    events{ ...
+
+unbedingt am Anfang vor den 
+    envents 
+eintragen.
+
+
+
+
+
+
+
+
+
+
 
     
 
