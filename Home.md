@@ -179,7 +179,7 @@ dann:
 
 `sudo crontab -e`
 
-# m h dom mon dow command
+m h dom mon dow command
 0 * * * * /opt/webbaki-admin/autodeploy.sh
 
 
