@@ -174,8 +174,8 @@ dann:
 
 # Secure Connection
 
-Vorgehen auch hier beschrieben (https://wiki.ubuntuusers.de/ssl-cert/). 
-`sudo apt-get install ssl-cert`
+Vorgehen auch hier beschrieben (https://wiki.ubuntuusers.de/ssl-cert/).  
+`sudo apt-get install ssl-cert`  
 `sudo make-ssl-cert generate-default-snakeoil`
 
 Alternativ kann auch "Lets Encrypt" genutzt werden. 
