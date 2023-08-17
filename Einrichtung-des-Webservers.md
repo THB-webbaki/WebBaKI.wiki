@@ -1,7 +1,3 @@
-Welcome to the WebBaKI wiki!
-
-Einrichtung des Webservers
-
 # 1. MariaDB aufsetzen
 
  ## 1.1 Installation
