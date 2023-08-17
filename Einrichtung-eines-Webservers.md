@@ -166,7 +166,7 @@ und nginx neu starten
 
 dann: 
 
-`sudo systemctl daemon-reload`
+`sudo systemctl daemon-reload` (wird dieser command nach einer Servicefile-Änderung nicht ausgeführt, wird die Änderung nicht übernommen)
 
 `sudo systemctl start webbaki`
 
