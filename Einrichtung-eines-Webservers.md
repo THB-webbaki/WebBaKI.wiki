@@ -179,6 +179,12 @@ dann:
 m h dom mon dow command
 0 * * * * /opt/webbaki-admin/autodeploy.sh
 
+# Error Logging
+
+sudo cat /var/log/syslog
+(clear the error log: sudo truncate -s 0 /var/log/syslog)
+sudo cat /var/log/nginx/error.log
+
 
 # Slowloris
 
