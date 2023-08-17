@@ -179,7 +179,7 @@ dann:
 m h dom mon dow command
 0 * * * * /opt/webbaki-admin/autodeploy.sh
 
-cron syntax: Minute Hour DayOfMonth Month DayOfWeek 
+cron syntax: "<Minute> <Hour> <DayOfMonth> <Month> <DayOfWeek> <command>"
 
 # Error Logging
 
