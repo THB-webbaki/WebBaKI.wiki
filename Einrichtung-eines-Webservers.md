@@ -175,11 +175,12 @@ dann:
 # Täglicher Cronjob
 
 `sudo crontab -e`
-
-m h dom mon dow command
 0 * * * * /opt/webbaki-admin/autodeploy.sh
 
-cron syntax: "\<Minute> \<Hour> \<DayOfMonth> \<Month> \<DayOfWeek> \<command>"
+m h dom mon dow command
+cron syntax: "\<Minute> \<Hour> \<DayOfMonth> \<Month> \<DayOfWeek> \<command>"  
+"*" entspricht "immer"  
+z.B. 0 * * * * /opt/webbaki-admin/autodeploy.sh -> minute null, jede Stunde, jeden Tag im Monat, ...
 
 # Error Logging
 
