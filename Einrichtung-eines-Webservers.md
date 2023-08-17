@@ -181,9 +181,11 @@ m h dom mon dow command
 
 # Error Logging
 
-sudo cat /var/log/syslog
-(clear the error log: sudo truncate -s 0 /var/log/syslog)
-sudo cat /var/log/nginx/error.log
+system Error Log:  
+sudo cat /var/log/syslog  
+(clear the error log: sudo truncate -s 0 /var/log/syslog) 
+mögliche nginx Error bei:  
+sudo cat /var/log/nginx/error.log  
 
 
 # Slowloris
