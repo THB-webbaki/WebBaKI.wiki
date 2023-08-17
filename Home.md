@@ -1,6 +1,8 @@
 Welcome to the WebBaKI wiki!
 
-Genaueres zu Aufgaben und der Nutzung der Applikation steht auf Notion: https://www.notion.so/Dokumentation-98fe6382416a45d7a65ae6b25c7300e7  
+Siehe die README.md für eine kurze Aufgaben-Beschreibung dieser Anwendung.
+
+Genaueres zu Aufgaben und der Nutzung der Applikation steht auf Notion: https://www.notion.so/Dokumentation-98fe6382416a45d7a65ae6b25c7300e7. Eine genauere Beschreibung dieses Projekts ist in der Notion Dokumentation im Eintrag "Handbuch" zu finden.  
   
 In diesem Github-Wiki wird u.a. rückblickend die Aufsetzung eines Web-Servers erklärt.  
 
