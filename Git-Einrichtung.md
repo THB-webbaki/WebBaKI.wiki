@@ -14,7 +14,7 @@ in `testgit`
 
 danach in `testgit` den befehl `git init` ausführen
 
-der Ordner müssten jetzt `testgit.git` heißen
+der Ordner müsste jetzt `testgit.git` heißen
 
 Danach git einrichten:
 
