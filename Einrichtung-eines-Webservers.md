@@ -87,7 +87,7 @@ in webbaki-admin:
 
     rm -rf WebBaKi
 
-    git clone https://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@github.com/THB-webbaki/WebBaKI
+    git clone https://<<your_access_token_goes_here@github.com/THB-webbaki/WebBaKI
 
     cp application.properties /opt/webbaki-admin/WebBaKI/WeBBAKI/src/main/resources
 
