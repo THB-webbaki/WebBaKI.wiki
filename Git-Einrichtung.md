@@ -123,8 +123,8 @@ und `master_push_script.sh`
 
     cd /opt/webbaki-admin/testgit.git/WebBaKI
 
-    git config --global user.email "maharneu@gmail.com"
-    git config --global user.name "TxRuX"
+    git config --global user.email "youremail@gmail.com"
+    git config --global user.name "Your Name"
 
     git add .
     git commit -am "Jar commit und push"
@@ -187,8 +187,8 @@ wir erstellen `sudo nano deploy.sh`
 
     cd /opt/webbaki-admin/testgit.git/WebBaKI
 
-    git config --global user.email "maharneu@gmail.com"
-    git config --global user.name "TxRuX"
+    git config --global user.email "youremail@gmail.com"
+    git config --global user.name "Your Name"
 
     git add .
     git commit -am "Jar commit und push"
